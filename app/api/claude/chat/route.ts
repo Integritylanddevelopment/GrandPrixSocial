@@ -1,16 +1,17 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!
-const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY!
-const supabase = createClient(supabaseUrl, supabaseKey)
-
 // Local Dev Agent API endpoint
 const LOCAL_DEV_AGENT_URL = process.env.LOCAL_DEV_AGENT_URL || 'http://localhost:8889'
 const LOCAL_LLM_URL = process.env.LOCAL_LLM_URL || 'http://localhost:11434'
 
 export async function POST(req: NextRequest) {
   try {
+    const supabase = createClient(
+      process.env.NEXT_PUBLIC_SUPABASE_URL!,
+      process.env.SUPABASE_SERVICE_ROLE_KEY!
+    )
+
     const { message, userId, context } = await req.json()
 
     if (!message || !userId) {
