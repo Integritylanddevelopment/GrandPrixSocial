@@ -97,6 +97,7 @@ export default function Footer() {
           <p className="text-gray-500 text-xs">
             Not affiliated with Formula 1, FIA, or any F1 teams. For entertainment purposes only.
           </p>
+          <a href="https://linktr.ee/maukaaina" className="text-gray-400 hover:text-white transition-colors text-xs font-semibold">See all our sites &rarr; linktr.ee/maukaaina</a>
         </div>
       </div>
     </footer>
