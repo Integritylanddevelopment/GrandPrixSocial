@@ -3,7 +3,7 @@ import { redirect } from "next/navigation"
 import SignUpForm from "@/components/auth/signup-form"
 
 export default async function SignupPage() {
-  const supabase = createClient()
+  const supabase = await createClient()
   const {
     data: { session },
   } = await supabase.auth.getSession()

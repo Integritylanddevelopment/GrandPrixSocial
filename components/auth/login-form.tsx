@@ -6,7 +6,6 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Loader2 } from "lucide-react"
 import Link from "next/link"
-import { useRouter } from "next/navigation"
 import { useEffect } from "react"
 import { signIn } from "@/lib/actions"
 
@@ -32,15 +31,14 @@ function SubmitButton() {
 }
 
 export default function LoginForm() {
-  const router = useRouter()
   const [state, formAction] = useActionState(signIn, null)
 
   // Handle successful login by redirecting
   useEffect(() => {
     if (state?.success) {
-      router.push("/")
+      window.location.assign("/")
     }
-  }, [state, router])
+  }, [state])
 
   return (
     <div className="w-full max-w-md space-y-8 bg-black/40 backdrop-blur-md border border-blue-500/20 rounded-2xl p-8">
